@@ -1,5 +1,5 @@
 ## About The Script (tracking.py)
-This script was written for Andreas Papadopulos of Fred Meunier's lab to automate analysis of particle tracking data exported from Metamorph.  A GUI was developed to assist with managing the configuration and further functionality was added to assist with reviewing and filtering particle tracking data for further analysis.
+This script was initially written for Andreas Papadopulos of Fred Meunier's lab to automate analysis of particle tracking data exported from Metamorph.  A GUI was developed to assist with managing the configuration and further functionality was added to assist with reviewing and filtering particle tracking data for further analysis.
 
 ### INPUT: 
 The input is either a Metamorph (trc) or CSV file (comma delimited) with a full set of particle tracking data. (For format, see Instructions)
