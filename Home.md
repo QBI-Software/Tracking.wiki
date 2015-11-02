@@ -12,5 +12,5 @@ See README.txt
 * plotly
 
 ### Copyright:
-This is free to use and modify but owned by QBI, The University of Queensland, Australia
+This is free to use and modify but the intellectual property and sample data is owned by QBI, The University of Queensland, Australia, and as such, should be referenced in any modified versions.
 
