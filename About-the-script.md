@@ -1,25 +1,16 @@
 ## About The Script (tracking.py)
-V 1.0 (July 2015)
-This script was written for Andreas Papadopulos of Fred Meunier's lab to automate calculations for particle tracking data exported from Metamorph.
+This script was written for Andreas Papadopulos of Fred Meunier's lab to automate analysis of particle tracking data exported from Metamorph.  A GUI was developed to assist with managing the configuration and further functionality was added to assist with reviewing and filtering particle tracking data for further analysis.
 
 ### INPUT: 
-The input is a CSV file (comma delimited) with the following headers (must be exact words but any order):
- 'TRACK NUMBER', 'frame number', 'x', 'y', 'intensity'
+The input is either a Metamorph (trc) or CSV file (comma delimited) with a full set of particle tracking data. (For format, see Instructions)
 
 ### SCRIPT PROCESSING:
-1. For each track, each coordinate is compared with the previous coordinate and the delta-x (dx), delta-y (dy) calculated.
-1. X and Y values are then rounded as per the specified "Decimal places" 
-1. Rounded X,Y pairs are then averaged across the whole data set for dx, dy, intensity, frame number
-1. Polar co-ordinates are calculated from the dx, dy values
-1. Quiver plots are created for each Track as well as a combined plot of all processed Tracks
-1. A subset of plots can be determined by 'Number of Plots' From and To values where 0 is the first plot
+The x,y coordinates are rounded and the distance travelled by each particle at that coordinate pair is averaged to produce polar coordinates showing mean velocity.  This data is presented as a quiver plot.
+The data may be filtered by only including tracks of a minimum number of points or minimum and maximum track length.
+Each track can be reviewed with its corresponding Cumulative square distance or Mean square distance (Diffusion coefficient) and selected for export for further analysis.
+A region of interest (ROI) can be selected from the total plot, and the position of particles within these coordinates is presented as a heatmap of particle speed.
 
 ### OUTPUT:
-1. **Data file**: a CSV file is generated after processing with the following headers:
- 'Track', 'Frame','x','y','roundx', 'roundy', 'dx', 'dy','rho', 'theta', 'intensity','framecount'
-1. **Plots**: Each track is individually plotted to a PNG file in the specified "Output Files Folder". 
-**Total plots** can be created by selecting either Matlab or Plotly.  
-* The **Matlab** plot can be altered and saved in various formats but will need to be closed to complete or continue (unfortunately, python threads don't work well with matplotlib on Windows).
-* The **plotly** plot will launch a browser window but must first be initialised with the account details.  Either setup own account or you can use the QBI software account.  See [https://plot.ly/python/getting-started/](https://plot.ly/python/getting-started/) for details.
+The total, ROI heatmap and individual quiver plots can be saved as png files.  Data outputs for totals, filtered, ROI and reviewed plots is saved in CSV format.
 
 Any issues or suggestions - please contact Liz Cooper-Williams, QBI (e.cooperwilliams@uq.edu.au)
