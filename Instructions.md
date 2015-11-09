@@ -19,9 +19,10 @@ This script was written for members of Prof Fred Meunier's lab (QBI) to automate
 
 ##OUTPUT:
 **Data files:** 
-    a. A CSV file is generated in the "Output Files Folder" with the name specified in "Output Filename" after processing with the following headers (where sd=square displacement):
+
+1.    A CSV file is generated in the "Output Files Folder" with the name specified in "Output Filename" after processing with the following headers (where sd=square displacement):
 `'Track', 'Frame','x','y','roundx', 'roundy', 'dx', 'dy','rho', 'theta', 'intensity','framecount','sd'`
-    b. Individual CSV files can be generated for ROI data with filenames "ROI_x-y.csv" (x,y coords of the first point in the polygon)
+2.     Individual CSV files can be generated for ROI data with filenames "ROI_x-y.csv" (x,y coords of the first point in the polygon)
 
 **Quiver Plots:** 
 Quiver plots are created from the polar coordinates where the length and direction represents the averaged speed of particle/s at that xy position over a single frame interval.  The number of particles averaged (independent of track) depends on the rounding of the x,y coordinates as configured with "Decimal (for avg)".
