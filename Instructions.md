@@ -20,7 +20,8 @@ This script was written for members of Prof Fred Meunier's lab (QBI) to automate
 ##OUTPUT:
 **Data files:** 
     a. A CSV file is generated in the "Output Files Folder" with the name specified in "Output Filename" after processing with the following headers:
-`'Track', 'Frame','x','y','roundx', 'roundy', 'dx', 'dy','rho', 'theta', 'intensity','framecount'`
+`'Track', 'Frame','x','y','roundx', 'roundy', 'dx', 'dy','rho', 'theta', 'intensity','framecount','sd'`
+(where sd = square displacement)
     b. Individual CSV files can be generated for ROI data with filenames "ROI_x-y.csv" (x,y coords of the first point in the polygon)
 
 **Quiver Plots:** 
