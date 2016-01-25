@@ -5,17 +5,20 @@ This script was written for members of Prof Fred Meunier's lab (QBI) to automate
 ##INPUT: 
 1. The input is a CSV file (comma delimited) with the following headers (must be exact words but any order):  `'TRACK NUMBER', 'frame number', 'x', 'y', 'intensity'`  OR
 2. Input from CSV or Metamorph .trc file directly (no headers) - ensure columns are in the following order: 
-    `[0] 'TRACK NUMBER'`
-    `[1] 'frame number'`
-    `[2] 'x',`
-    `[3] 'y'`
-    `[5] 'intensity'`
+    * `[0] 'TRACK NUMBER'`
+*     `[1] 'frame number'`
+*     `[2] 'x',`
+*     `[3] 'y'`
+*     `[5] 'intensity'`
 
 ##SCRIPT PROCESSING:
-1. For each track, each coordinate is compared with the previous coordinate and the delta-x (dx), delta-y (dy) calculated.
-2. X and Y values are then rounded as per the specified "Decimal (avg)" 
-3. Rounded X,Y pairs are then averaged across the whole data set for dx, dy, intensity, frame number
-4. Polar co-ordinates are calculated from the dx, dy values
+The tracking data expects two-dimensional coordinates (XY) over sequential frames.
+1. For each track, the XY displacement per frame is calculated (as delta-x (dx), delta-y (dy)).
+2. Polar co-ordinates are calculated as velocity from the dx, dy values (as rho (speed) and theta (direction))
+3. To determine average velocities at each position, specify the number of decimal places at "Decimal (avg)"  - if greater than 2, it is unlikely to have any averaging, otherwise, all data is averaged at these positions.
+4. Tracking data can be filtered by number of points or total displacement (end - start).
+5. Mean squared displacement (MSD) is calculated for each track over linearly increasing timeframes with reference to the initial position.
+ 
 
 ##OUTPUT:
 **Data files:** 
@@ -35,11 +38,11 @@ Quiver plots are created from the polar coordinates where the length and directi
         d. The arrow size for the quiver plots can be set (0.2 is default) but < 0.1 is better for large datasets.
     3. TRACKS: Tracks from the original data can be filtered before processing (ie, before clicking "Run") by: 
       a. Minimum number of points in a track
-      b. Minimum and maximum length of a track.  The tracklength is the full path length for each track.
+      b. Minimum and maximum length of a track.  The tracklength is the total displacement for each track.
 
 The **Total Plot** is an interactive quiver plot of all tracks in the specified range.  The plot supports standard functions such as save and print as well as toggle buttons for zoom,  cursor information, etc.  In addition, some region of interest (ROI) functionality has been added: 
 
-    a. A pencil tool allows an ROI to be drawn around points. This is a toggle tool and is active as soon as the plot appears.  The tracks with particles appearing within the ROI coordinates are included in the selection. Clicking away will clear the selection.
+    a. A pencil tool allows an ROI to be drawn around points. This is a toggle tool as is the zoom tool.  The tracks with particles appearing within the ROI coordinates are included in the selection. Clicking away will clear the selection.
     b. A graph tool will save the ROI data to a CSV file and also produce a heatmap with contours. (Note the heatmap is a radial interpolation of the rho data, representing particle speed)
 
 ###REVIEW TRACKS (this is available once the initial data processing has run)
