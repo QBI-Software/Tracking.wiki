@@ -2,11 +2,11 @@
 
 ## Installation
 ### Requirements
-Python 3.4+
-PyQt5 (installed/copied) to Python<version>/Lib/site-packages
-matplotlib
-numpy
-plotly
+    *Python 3.4+
+    *PyQt5 (installed/copied) to Python<version>/Lib/site-packages
+    *matplotlib
+    *numpy
+    *scipy
 
 ### Python
 From a terminal window, check your python version with:
@@ -34,14 +34,6 @@ Usually installed via python pip installer:
 Usually installed via python pip installer:
 >pip install numpy
 
-### Plotly
-(see https://plot.ly/python/getting-started/)
+### Scipy
 Usually installed via python pip installer:
->pip install plotly
-
-In addition: an online plotly account is used  - see https://plot.ly which needs to be activated.
-You will need to run the interactive console (ie >python):
->>>import plotly;
->>>plotly.tools.set_credentials_file(username='qbisoftware',api_key='4oklhj4uhy')
-
-To view the plot online: please contact e.cooperwilliams@uq.edu.au for the password
+>pip install scipy
