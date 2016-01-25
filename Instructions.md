@@ -6,10 +6,10 @@ This script was written for members of Prof Fred Meunier's lab (QBI) to automate
 1. The input is a CSV file (comma delimited) with the following headers (must be exact words but any order):  `'TRACK NUMBER', 'frame number', 'x', 'y', 'intensity'`  OR
 2. Input from CSV or Metamorph .trc file directly (no headers) - ensure columns are in the following order: 
     * `[0] 'TRACK NUMBER'`
-*     `[1] 'frame number'`
-*     `[2] 'x',`
-*     `[3] 'y'`
-*     `[5] 'intensity'`
+    * `[1] 'frame number'`
+    * `[2] 'x',`
+    * `[3] 'y'`
+    * `[5] 'intensity'`
 
 ##SCRIPT PROCESSING:
 The tracking data expects two-dimensional coordinates (XY) over sequential frames.
