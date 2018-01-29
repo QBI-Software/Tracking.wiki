@@ -1,8 +1,10 @@
-#Instructions for Use
+# Instructions for Use
+
 V 2.2 (Oct 2015)
 This script was written for members of Prof Fred Meunier's lab (QBI) to automate calculations for particle tracking data exported from Metamorph.
 
-##INPUT: 
+## INPUT: 
+
 1. The input is a CSV file (comma delimited) with the following headers (must be exact words but any order):  `'TRACK NUMBER', 'frame number', 'x', 'y', 'intensity'`  OR
 2. Input from CSV or Metamorph .trc file directly (no headers) - ensure columns are in the following order: 
     * `[0] 'TRACK NUMBER'`
@@ -20,7 +22,8 @@ The tracking data expects two-dimensional coordinates (XY) over sequential frame
 5. Mean squared displacement (MSD) is calculated for each track over linearly increasing timeframes with reference to the initial position.
  
 
-##OUTPUT:
+## OUTPUT:
+
 **Data files:** 
 
 1.    A CSV file is generated in the "Output Files Folder" with the name specified in "Output Filename" after processing with the following headers (where sd=square displacement):
@@ -59,13 +62,16 @@ Click on "Save plot data"  to save the reviewed track data and the MSD data to c
  - The filename default convention is `<total_PLOTS>_<min_number_points>_<min_tracklength>_<max_tracklength>[_msd]`  
  - The saved plots will be reloaded.
 
-###CLEAR
+### CLEAR
+
 To completely restart, click on "Clear", which should reinitialize the application.
 
-###USER SETTINGS:
+### USER SETTINGS:
+
 A user configuration file should be saved in your home directory as ".trackerconfig.ini"
 
-###SOURCE CODE:
+### SOURCE CODE:
+
 The Public repository for the source code is at https://github.com/QBI-Software/Tracking
 
 Any issues or suggestions - please contact Liz Cooper-Williams, QBI (e.cooperwilliams@uq.edu.au)
