@@ -13,7 +13,8 @@ This script was written for members of Prof Fred Meunier's lab (QBI) to automate
     * `[3] 'y'`
     * `[5] 'intensity'`
 
-##SCRIPT PROCESSING:
+## SCRIPT PROCESSING:
+
 The tracking data expects two-dimensional coordinates (XY) over sequential frames.
 1. For each track, the XY displacement per frame is calculated (as delta-x (dx), delta-y (dy)).
 2. Polar co-ordinates are calculated as velocity from the dx, dy values (as rho (speed) and theta (direction))
@@ -48,7 +49,9 @@ The **Total Plot** is an interactive quiver plot of all tracks in the specified 
     a. A pencil tool allows an ROI to be drawn around points. This is a toggle tool as is the zoom tool.  The tracks with particles appearing within the ROI coordinates are included in the selection. Clicking away will clear the selection.
     b. A graph tool will save the ROI data to a CSV file and also produce a heatmap with contours. (Note the heatmap is a radial interpolation of the rho data, representing particle speed)
 
-###REVIEW TRACKS (this is available once the initial data processing has run)
+### REVIEW TRACKS
+
+(this is available once the initial data processing has run)
 Scroll through each plot number with the up/down arrows (or up/down keys on keyboard) or type in a number within the range.  A track can be excluded by selecting the "Exclude" checkbox. Each track is displayed as:
     
     a. XY plot and
